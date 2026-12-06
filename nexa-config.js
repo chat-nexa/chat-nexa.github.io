@@ -6,7 +6,7 @@ window.NEXA_ALLOW_LOCAL_FALLBACK = true; /* production: false */
 window.NEXA_API_BASE = ''; /* e.g. http://localhost:8000 for GitHub Pages + local backend */
 
 // Monetization: disable until a publisher account and ID are configured.
-window.NEXA_ADS_ENABLED = false;
+window.NEXA_ADS_ENABLED = true;
 window.NEXA_AD_NETWORK = 'yandex'; // yandex | adsense | custom
 window.NEXA_ADSENSE_ID = '';   // ca-pub-...
 window.NEXA_AD_SLOT = '';      // AdSense ad slot ID
