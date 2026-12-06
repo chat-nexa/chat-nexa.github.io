@@ -155,6 +155,12 @@
   .error-banner.show { display: flex; }
   .error-banner button { margin-left: auto; background: none; border: 1px solid var(--danger); color: var(--danger); border-radius: 5px; padding: 2px 9px; font-size: 11px; }
 
+  /* ---------- Ads ---------- */
+  #adBanner { display:none; flex:none; width:min(768px, calc(100% - 24px)); margin:0 auto 8px; padding:6px 10px; border:1px dashed var(--border); border-radius:8px; color:var(--muted); font-size:11px; text-align:center; }
+  #adBanner .ad-label { display:block; font-size:10px; letter-spacing:.04em; opacity:.7; margin-bottom:2px; }
+  #adBanner .adsbygoogle { min-height:60px; }
+  #adContent { min-height:16px; }
+
   /* ---------- Composer ---------- */
   #composerDock { flex: none; padding: 0 24px 22px; }
   #composerSlot { max-width: 768px; margin: 0 auto; }
@@ -354,6 +360,8 @@
     <div class="messages-inner" id="messagesInner" style="display:none"></div>
   </div>
 
+  <div id="adBanner"><span class="ad-label">Реклама</span><div id="adContent"></div></div>
+
   <div id="composerDock"><div id="composerSlot"></div></div>
 
   <div id="toast"></div>
@@ -434,6 +442,7 @@
 <script src="nexa-config.js"></script>
 <script src="nexa-auth.js"></script>
 <script src="database.js"></script>
+<script src="ads.js"></script>
 <script>
 (async () => {
   'use strict';
