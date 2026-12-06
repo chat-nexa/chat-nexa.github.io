@@ -7,6 +7,8 @@ window.NEXA_API_BASE = ''; /* e.g. http://localhost:8000 for GitHub Pages + loca
 
 // Monetization: disable until a publisher account and ID are configured.
 window.NEXA_ADS_ENABLED = false;
+window.NEXA_AD_NETWORK = 'yandex'; // yandex | adsense | custom
 window.NEXA_ADSENSE_ID = '';   // ca-pub-...
 window.NEXA_AD_SLOT = '';      // AdSense ad slot ID
+window.NEXA_YANDEX_RTB_BLOCK_ID = ''; // Yandex Advertising Network block ID, e.g. R-A-...
 window.NEXA_AD_CUSTOM_HTML = ''; /* own affiliate/banner HTML, no secrets */

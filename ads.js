@@ -16,6 +16,29 @@
     return;
   }
 
+  var network = (window.NEXA_AD_NETWORK || '').toLowerCase();
+  if (network === 'yandex') {
+    var blockId = window.NEXA_YANDEX_RTB_BLOCK_ID || '';
+    if (!blockId) {
+      content.textContent = 'Яндекс Реклама: укажите NEXA_YANDEX_RTB_BLOCK_ID (R-A-...)';
+      return;
+    }
+    var boxId = 'yandex_rtb_' + blockId.replace(/[^A-Za-z0-9_-]/g, '_');
+    var box = document.createElement('div');
+    box.id = boxId;
+    content.appendChild(box);
+    if (!document.querySelector('script[data-nexa-yandex-ads]')) {
+      var ys = document.createElement('script');
+      ys.src = 'https://yastatic.net/pcode/advert/loader.js';
+      ys.async = true;
+      ys.setAttribute('data-nexa-yandex-ads', '1');
+      document.head.appendChild(ys);
+    }
+    window.YaAdvRtb = window.YaAdvRtb || function () { (window.YaAdvRtb.q = window.YaAdvRtb.q || []).push(arguments); };
+    window.YaAdvRtb.Render(boxId, { blockId: blockId });
+    return;
+  }
+
   var client = window.NEXA_ADSENSE_ID || '';
   var slot = window.NEXA_AD_SLOT || '';
   if (!client || !slot) {
